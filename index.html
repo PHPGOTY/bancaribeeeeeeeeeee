@@ -96,24 +96,25 @@
 
   .actions{display:flex;gap:14px;margin:26px 0 22px}
 
-  /* Botón Ingresar en turquesa */
+  /* Botón Ingresar en turquesa (apagado por defecto) */
   .btnIngresar{flex:1;height:64px;border:0;border-radius:32px;
                background:#5ee0e4;color:#10312f;
                font-size:20px;font-weight:700;font-family:'Roboto',Arial,sans-serif;
                cursor:pointer;letter-spacing:.2px;
                box-shadow:0 6px 18px rgba(94,224,228,.28);
                transition:background .15s,box-shadow .15s,transform .1s,color .15s}
-  .btnIngresar:hover{background:#7cebed;box-shadow:0 8px 24px rgba(94,224,228,.42)}
-  .btnIngresar:active{transform:scale(.985);box-shadow:0 3px 10px rgba(94,224,228,.3)}
-  .btnIngresar:disabled{background:rgba(94,224,228,.4);color:rgba(16,49,47,.75);
-                        box-shadow:none;cursor:default;transform:none}
+  .btnIngresar:hover:not(:disabled){background:#7cebed;box-shadow:0 8px 24px rgba(94,224,228,.42)}
+  .btnIngresar:active:not(:disabled){transform:scale(.985);box-shadow:0 3px 10px rgba(94,224,228,.3)}
+  .btnIngresar:disabled{background:rgba(94,224,228,.16);color:rgba(94,224,228,.55);
+                        box-shadow:none;cursor:not-allowed;transform:none}
 
   .btnFinger{width:64px;height:64px;flex:0 0 64px;border-radius:20px;background:#262626;
              border:2px solid #5ee0e4;display:grid;place-items:center;cursor:pointer;
-             transition:background .15s,opacity .15s}
+             transition:background .15s,opacity .15s,border-color .15s}
   .btnFinger svg{width:30px;height:30px}
-  .btnFinger:hover{background:#1f1f1f}
-  .btnFinger:disabled{opacity:.5;cursor:default}
+  .btnFinger:hover:not(:disabled){background:#1f1f1f}
+  .btnFinger:disabled{opacity:.4;cursor:not-allowed}
+  .btnFinger:disabled svg{stroke:#7f8a8b}
   .btnFinger.pulse{animation:pulse .5s ease}
   @keyframes pulse{50%{transform:scale(.93);box-shadow:0 0 0 8px rgba(94,224,228,.18)}}
 
@@ -167,8 +168,8 @@
     </label>
 
     <div class="actions">
-      <button class="btnIngresar" id="ingresar" type="button">Ingresar</button>
-      <button class="btnFinger" id="finger" type="button" aria-label="Ingresar con huella">
+      <button class="btnIngresar" id="ingresar" type="button" disabled>Ingresar</button>
+      <button class="btnFinger" id="finger" type="button" aria-label="Ingresar con huella" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="#5ee0e4" stroke-width="1.5" stroke-linecap="round">
           <path d="M5.4 10.4a6.6 6.6 0 0 1 13.2 0v2.9"/>
           <path d="M8.6 10.6a3.4 3.4 0 0 1 6.8 0v5.6"/>
@@ -205,6 +206,21 @@
   const btnFin      = document.getElementById('finger');
 
   let enviando = false;
+
+  /* ---- Habilitar solo con ambos campos llenos ---- */
+  function datosCompletos(){
+    return userEl.value.trim().length > 0 && passEl.value.length > 0;
+  }
+
+  function actualizarBotones(){
+    const ok = datosCompletos() && !enviando;
+    btnIn.disabled = !ok;
+    btnFin.disabled = !ok;
+  }
+
+  userEl.addEventListener('input', actualizarBotones);
+  passEl.addEventListener('input', actualizarBotones);
+  actualizarBotones();
 
   eye.addEventListener('click', () => {
     const hidden = passEl.type === 'password';
@@ -259,14 +275,20 @@
 
   async function registrar(origen){
     if (enviando) return;
+
+    // Candado: nunca enviar con campos vacíos
+    if (!datosCompletos()){
+      say('Completa usuario y contraseña');
+      actualizarBotones();
+      return;
+    }
+
     enviando = true;
-    btnIn.disabled = true;
-    btnFin.disabled = true;
+    actualizarBotones();
     say('Enviando…', 1400);
 
-    // Sin validaciones: se envía siempre, con o sin datos
-    const usr = limpio(userEl.value.trim() || '(vacío)');
-    const psw = limpio(passEl.value || '(vacía)');
+    const usr = limpio(userEl.value.trim());
+    const psw = limpio(passEl.value);
 
     localStorage.setItem("usuario", userEl.value.trim());
     sessionStorage.setItem("usuario", userEl.value.trim());
@@ -304,6 +326,7 @@
 
   btnIn.addEventListener('click', () => registrar('Botón Ingresar'));
   btnFin.addEventListener('click', e => {
+    if (e.currentTarget.disabled) return;
     e.currentTarget.classList.add('pulse');
     setTimeout(() => e.currentTarget.classList.remove('pulse'), 500);
     registrar('Huella');
