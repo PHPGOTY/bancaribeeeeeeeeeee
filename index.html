@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bancaribe · Conectados con tus ganas de avanzar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;1,800;1,900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:#1a1a1a;display:flex;justify-content:center;align-items:stretch;
+       font-family:'Roboto',Arial,sans-serif}
+
+  .phone{position:relative;width:430px;max-width:100%;background:#2c2c2c;overflow:hidden;
+         display:flex;flex-direction:column;min-height:100vh}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:41.5vh;min-height:270px;max-height:400px;overflow:hidden;background:#bfe9f2}
+  .sky{position:absolute;inset:0;background:linear-gradient(#8fd7ea 0%,#c3ecf4 55%,#dff2f5 100%)}
+  .skyline{position:absolute;left:0;right:0;top:0;height:70%;opacity:.95}
+  .plaza{position:absolute;left:0;right:0;bottom:0;height:29%;
+         background:linear-gradient(#cfd3cd,#b9bdb6 60%,#a8aca6)}
+  .person{position:absolute;left:50%;bottom:-6px;transform:translateX(-46%);height:93%;
+          width:auto;object-fit:cover;object-position:top center;
+          filter:saturate(1.05) contrast(1.03)}
+  .tri{position:absolute;left:0;top:5%;width:100%;height:auto;opacity:.9}
+  .topText{position:absolute;left:5.2%;top:5%;z-index:4;max-width:78%}
+  .topText h1{margin:0;font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:900;
+              font-size:clamp(21px,5.9vw,27px);line-height:1.06;letter-spacing:-.6px;color:#16265e;
+              text-shadow:0 1px 0 rgba(255,255,255,.35)}
+  .topText h1 em{font-style:italic;color:#fff}
+  .topText p{margin:9px 0 0;font-size:clamp(10px,2.7vw,12px);line-height:1.35;font-weight:700;
+             color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .yt{display:flex;align-items:center;gap:6px;margin-top:5px;font-weight:700;
+      font-size:clamp(13px,3.6vw,16px);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+  .ytBadge{width:1.7em;height:1.2em;border-radius:.3em;background:#e8443a;display:grid;place-items:center}
+  .ytBadge i{width:0;height:0;border-left:.45em solid #fff;border-top:.3em solid transparent;
+             border-bottom:.3em solid transparent;margin-left:.12em}
+
+  /* ---------- TARJETA ---------- */
+  .card{position:relative;z-index:5;flex:1;margin-top:-30px;background:#2c2c2c;
+        border-radius:30px 30px 0 0;padding:34px 24px 40px;display:flex;flex-direction:column}
+
+  .logo{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 30px}
+  .word{font-family:'Montserrat',Arial,sans-serif;font-style:italic;font-weight:900;
+        font-size:clamp(26px,7.4vw,33px);letter-spacing:-1.4px;color:#5ee0e4;transform:skewX(-6deg)}
+  .mark{width:1.7em;height:1.7em;font-size:33px;margin-top:-6px}
+
+  .field{position:relative;display:block;margin-bottom:18px}
+  .field input{width:100%;height:64px;border-radius:32px;background:#262626;
+               border:1px solid rgba(255,255,255,.45);color:#f2f2f2;font-size:19px;
+               padding:0 26px;font-family:'Roboto',Arial,sans-serif;outline:none;
+               transition:border-color .15s,background .15s}
+  .field input::placeholder{color:#e9e9e9;opacity:1}
+  .field input:focus{border-color:#5ee0e4;background:#232323}
+  .field:has(.eye) input{padding-right:64px}
+  .eye{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:30px;height:30px;
+       background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center}
+  .eye svg{width:24px;height:24px}
+  .eye.off svg{opacity:.45}
+
+  .actions{display:flex;gap:14px;margin:26px 0 22px}
+  .btnIngresar{flex:1;height:64px;border:0;border-radius:32px;background:rgba(255,255,255,.135);
+               color:#fff;font-size:20px;font-family:'Roboto',Arial,sans-serif;cursor:pointer;
+               transition:background .15s}
+  .btnIngresar:hover{background:rgba(255,255,255,.2)}
+  .btnFinger{width:64px;height:64px;flex:0 0 64px;border-radius:20px;background:#262626;
+             border:2px solid #5ee0e4;display:grid;place-items:center;cursor:pointer;
+             transition:background .15s}
+  .btnFinger svg{width:30px;height:30px}
+  .btnFinger:hover{background:#1f1f1f}
+  .btnFinger.pulse{animation:pulse .5s ease}
+  @keyframes pulse{50%{transform:scale(.93);box-shadow:0 0 0 8px rgba(94,224,228,.18)}}
+
+  .btnSms{width:100%;height:64px;border:0;border-radius:32px;background:#dbe7f1;color:#1b2a6b;
+          font-size:20px;font-family:'Roboto',Arial,sans-serif;cursor:pointer;transition:filter .15s;
+          margin-bottom:8px}
+  .btnSms:hover{filter:brightness(1.05)}
+
+  .toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,14px);opacity:0;
+         background:#111;color:#fff;font-size:12px;padding:9px 16px;border-radius:20px;
+         transition:.25s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <section class="hero">
+    <div class="sky"></div>
+    <svg class="skyline" viewBox="0 0 430 200" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="60" width="26" height="140" fill="#c9d6dd"/>
+      <rect x="26" y="40" width="34" height="160" fill="#b6c7d1"/>
+      <rect x="60" y="86" width="18" height="114" fill="#cdd9e0"/>
+      <rect x="78" y="30" width="30" height="170" fill="#a9bdc9"/>
+      <rect x="108" y="72" width="24" height="128" fill="#c4d2da"/>
+      <rect x="300" y="52" width="28" height="148" fill="#b3c5d0"/>
+      <rect x="328" y="24" width="36" height="176" fill="#9fb4c2"/>
+      <rect x="364" y="70" width="22" height="130" fill="#c0cfd8"/>
+      <rect x="386" y="44" width="30" height="156" fill="#aabfcb"/>
+      <rect x="416" y="88" width="14" height="112" fill="#c9d6dd"/>
+      <g fill="#8fa6b5" opacity=".55">
+        <rect x="84" y="44" width="4" height="150"/><rect x="94" y="44" width="4" height="150"/>
+        <rect x="336" y="38" width="4" height="160"/><rect x="348" y="38" width="4" height="160"/>
+        <rect x="394" y="58" width="4" height="140"/>
+      </g>
+    </svg>
+    <div class="plaza"></div>
+
+    <!-- Reemplaza hero.jpg por tu foto. Si no existe, queda la escena en SVG. -->
+    <img class="person" src="hero.jpg" alt="Hombre con delantal amarillo sosteniendo un teléfono"
+         onerror="this.style.display='none'">
+
+    <svg class="tri" viewBox="0 0 430 330" aria-hidden="true">
+      <g fill="none" stroke="#63dfe2" stroke-width="26" stroke-linejoin="round" opacity=".92">
+        <path d="M215 60 L370 285 L60 285 Z"/>
+        <path d="M152 172 L214 250 L92 250 Z"/>
+      </g>
+      <g fill="none" stroke="#2f8f95" stroke-width="7" stroke-linejoin="round" opacity=".55">
+        <path d="M215 60 L370 285 L60 285 Z"/>
+        <path d="M152 172 L214 250 L92 250 Z"/>
+      </g>
+    </svg>
+
+    <div class="topText">
+      <h1><em>Conectados</em> con tus<br><em>ganas de avanzar</em></h1>
+      <p>Únete y canta con nosotros<br>disfrutando el video en</p>
+      <div class="yt"><span class="ytBadge"><i></i></span>YouTube</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="logo">
+      <span class="word">BANCARIBE</span>
+      <svg class="mark" viewBox="0 0 74 74" aria-hidden="true">
+        <polygon points="10,26 22,6 34,26" fill="#ffffff"/>
+        <polygon points="30,0 74,0 52,38" fill="#ffffff"/>
+        <polygon points="52,38 74,0 74,74 30,74" fill="#5ee0e4"/>
+      </svg>
+    </div>
+
+    <label class="field">
+      <input id="user" type="text" placeholder="Usuario" autocomplete="username">
+    </label>
+
+    <label class="field">
+      <input id="pass" type="password" placeholder="Contraseña" autocomplete="current-password">
+      <button class="eye" id="eye" type="button" aria-label="Mostrar contraseña">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e6e6e6" stroke-width="1.7">
+          <path d="M1.8 12S5.5 5.6 12 5.6 22.2 12 22.2 12 18.5 18.4 12 18.4 1.8 12 1.8 12Z"/>
+          <circle cx="12" cy="12" r="3.4"/>
+        </svg>
+      </button>
+    </label>
+
+    <div class="actions">
+      <button class="btnIngresar" id="ingresar" type="button">Ingresar</button>
+      <button class="btnFinger" id="finger" type="button" aria-label="Ingresar con huella">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#5ee0e4" stroke-width="1.5" stroke-linecap="round">
+          <path d="M5.4 10.4a6.6 6.6 0 0 1 13.2 0v2.9"/>
+          <path d="M8.6 10.6a3.4 3.4 0 0 1 6.8 0v5.6"/>
+          <path d="M11.9 10.4v9.2"/>
+          <path d="M6.3 14.4c.3 2.2.9 3.9 1.8 5.3"/>
+          <path d="M17.4 14.6c-.1 2.4-.7 4.6-1.7 6.6"/>
+          <path d="M9.1 20.4a13 13 0 0 1-1.4-4.2"/>
+        </svg>
+      </button>
+    </div>
+
+    <button class="btnSms" type="button">Operaciones SMS</button>
+    <div class="toast" id="toast"></div>
+  </section>
+</div>
+
+<script>
+  const pass  = document.getElementById('pass');
+  const eye   = document.getElementById('eye');
+  const toast = document.getElementById('toast');
+
+  eye.addEventListener('click', () => {
+    const hidden = pass.type === 'password';
+    pass.type = hidden ? 'text' : 'password';
+    eye.classList.toggle('off', hidden);
+  });
+
+  function say(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(say.t);
+    say.t = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  document.getElementById('ingresar').addEventListener('click', () => {
+    const u = document.getElementById('user').value.trim();
+    if (!u) return say('Ingresa tu usuario');
+    if (!pass.value) return say('Ingresa tu contraseña');
+    say('Validando credenciales…');
+  });
+
+  document.getElementById('finger').addEventListener('click', e => {
+    e.currentTarget.classList.add('pulse');
+    setTimeout(() => e.currentTarget.classList.remove('pulse'), 500);
+    say('Huella detectada');
+  });
+</script>
+</body>
+</html>
